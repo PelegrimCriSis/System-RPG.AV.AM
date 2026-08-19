@@ -1,0 +1,198 @@
+.login-scene {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  background:
+    radial-gradient(ellipse at 50% -10%, #2a2115 0%, transparent 55%),
+    var(--ink-950);
+  overflow: hidden;
+  transition: filter var(--duration-slow) var(--ease-standard);
+}
+.login-scene--authenticated { filter: brightness(1.12) saturate(1.08); }
+
+/* Luz lenta e discreta se movendo atrás do formulário — profundidade sem ruído visual */
+.login-scene__aurora {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(194,164,100,0.10), transparent 40%),
+    radial-gradient(circle at 75% 70%, rgba(82,112,95,0.08), transparent 45%);
+  animation: aurora-drift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes aurora-drift {
+  from { transform: translate3d(-2%, -1%, 0) scale(1); }
+  to   { transform: translate3d(2%, 1.5%, 0) scale(1.06); }
+}
+
+/* Poeira flutuante discreta — poucas partículas, movimento lento, GPU-friendly */
+.login-scene__particles { position: absolute; inset: 0; pointer-events: none; }
+.mote {
+  position: absolute;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background: var(--brass-400);
+  opacity: 0;
+  animation: mote-rise linear infinite;
+}
+.mote-0 { left: 8%;  animation-duration: 26s; animation-delay: -2s; }
+.mote-1 { left: 18%; animation-duration: 34s; animation-delay: -9s; }
+.mote-2 { left: 32%; animation-duration: 22s; animation-delay: -4s; }
+.mote-3 { left: 51%; animation-duration: 30s; animation-delay: -14s; }
+.mote-4 { left: 68%; animation-duration: 25s; animation-delay: -7s; }
+.mote-5 { left: 82%; animation-duration: 33s; animation-delay: -18s; }
+.mote-6 { left: 93%; animation-duration: 28s; animation-delay: -11s; }
+@keyframes mote-rise {
+  0%   { transform: translateY(8vh) translateX(0); opacity: 0; }
+  8%   { opacity: 0.35; }
+  92%  { opacity: 0.15; }
+  100% { transform: translateY(-92vh) translateX(14px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-scene__aurora, .mote { animation: none; }
+}
+
+.login-scene__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 180px 40px rgba(0,0,0,0.75);
+}
+
+.login-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-title { text-align: center; margin-bottom: 30px; }
+.login-title__eyebrow { margin-bottom: 16px; opacity: 0.85; }
+
+.brandmark {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 8vw, 40px);
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--parchment-100);
+  text-shadow: 0 2px 24px rgba(194,164,100,0.18);
+}
+.brandmark__word { text-transform: lowercase; }
+.brandmark__word--accent { color: var(--brass-400); }
+
+.login-title__rule {
+  width: 72px;
+  height: 2px;
+  background: var(--brass-400);
+  margin: 20px auto;
+  opacity: 0.8;
+  position: relative;
+}
+.login-title__rule::before, .login-title__rule::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--brass-400);
+  transform: translateY(-50%);
+}
+.login-title__rule::before { left: -10px; }
+.login-title__rule::after { right: -10px; }
+
+.login-title__sub {
+  font-size: 14px;
+  color: var(--parchment-300);
+  max-width: 340px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.dossier {
+  width: 100%;
+  padding: 30px 28px 26px;
+  position: relative;
+  transition: box-shadow var(--duration-slow) var(--ease-standard);
+}
+.login-scene--authenticated .dossier { box-shadow: var(--shadow-glow-brass), var(--shadow-card); }
+
+.dossier__tab {
+  position: absolute;
+  top: -13px;
+  left: 24px;
+  background: var(--brass-400);
+  color: var(--ink-950);
+  padding: 5px 12px;
+  border-radius: 2px;
+  font-weight: 700;
+}
+.dossier__form { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+.dossier__submit {
+  width: 100%;
+  padding: 13px;
+  font-size: 13px;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  transition: background var(--duration-base) ease, color var(--duration-base) ease, opacity var(--duration-base) ease;
+}
+.dossier__spinner {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid rgba(11,10,8,0.35);
+  border-top-color: var(--ink-950);
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.info-banner {
+  background: rgba(82,112,95,0.18);
+  border: 1px solid var(--verdigris-500);
+  color: #c6d9cd;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-family: var(--font-mono);
+}
+
+.dossier__links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line-800);
+}
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--parchment-300);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0;
+  transition: color var(--duration-fast) ease;
+}
+.link-btn:hover { color: var(--brass-400); }
+
+.login-footer {
+  margin-top: 26px;
+  opacity: 0.5;
+}
+
+@media (max-width: 420px) {
+  .dossier { padding: 26px 18px 22px; }
+}

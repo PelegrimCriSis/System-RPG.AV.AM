@@ -1,0 +1,53 @@
+.te-head { margin-bottom: 24px; }
+.te-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+@media (max-width: 640px) { .te-meta { grid-template-columns: 1fr; } }
+
+.te-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 980px) { .te-layout { grid-template-columns: 1fr; } }
+
+.te-palette, .te-fields, .te-preview { padding: 18px; }
+.te-palette__grid { display: flex; flex-direction: column; gap: 6px; }
+.te-palette__btn {
+  display: flex; align-items: center; gap: 10px;
+  text-align: left; padding: 9px 10px; border-radius: var(--radius-sm);
+  border: 1px solid var(--line-800); background: var(--panel-900); color: var(--parchment-100);
+  cursor: pointer; font-size: 12.5px;
+  transition: border-color var(--duration-fast) ease, background var(--duration-fast) ease;
+}
+.te-palette__btn span { width: 18px; text-align: center; color: var(--brass-400); font-family: var(--font-mono); }
+.te-palette__btn:hover { border-color: var(--brass-500); background: rgba(194,164,100,0.06); }
+
+.te-field-list { display: flex; flex-direction: column; gap: 8px; }
+.te-field-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; border-radius: var(--radius-sm);
+  border: 1px solid var(--line-800); background: var(--panel-900);
+  cursor: grab;
+}
+.te-field-row.is-dragging { opacity: 0.4; }
+.te-field-row__handle { color: var(--parchment-500); cursor: grab; }
+.te-field-row__type-icon { color: var(--brass-400); font-family: var(--font-mono); font-size: 12px; width: 18px; text-align: center; flex: none; }
+.te-field-row__label { flex: 1; min-width: 0; }
+.te-field-row__options { width: 160px; }
+.te-field-row__max { width: 60px; }
+.te-field-row__actions { display: flex; gap: 2px; flex: none; }
+.te-field-row__actions button {
+  background: none; border: 1px solid var(--line-800); color: var(--parchment-300);
+  width: 26px; height: 26px; border-radius: var(--radius-sm); cursor: pointer; font-size: 11px;
+}
+.te-field-row__actions button:hover:not(:disabled) { border-color: var(--brass-500); color: var(--brass-400); }
+.te-field-row__actions button:disabled { opacity: 0.3; cursor: default; }
+.te-field-row__remove:hover { border-color: var(--blood-500) !important; color: var(--blood-400) !important; }
+
+.te-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }

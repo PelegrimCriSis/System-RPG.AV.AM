@@ -1,0 +1,95 @@
+.builder { max-width: 780px; margin: 0 auto; }
+.builder__head { margin-bottom: 30px; }
+
+.builder__stepper {
+  display: flex;
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 0;
+  gap: 4px;
+  overflow-x: auto;
+}
+.builder__stepper li { flex: 1; min-width: 84px; }
+.builder__stepper button {
+  width: 100%;
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px 14px;
+  cursor: pointer;
+  border-bottom: 2px solid var(--line-800);
+  transition: border-color var(--duration-base) ease;
+}
+.builder__stepper button:disabled { cursor: default; }
+.builder__stepper li.is-active button { border-color: var(--brass-400); }
+.builder__stepper li.is-done button { border-color: var(--verdigris-500); }
+.builder__step-dot {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 11px;
+  border: 1px solid var(--line-800);
+  color: var(--parchment-300);
+  transition: all var(--duration-base) ease;
+}
+.builder__stepper li.is-active .builder__step-dot { border-color: var(--brass-400); color: var(--brass-400); }
+.builder__stepper li.is-done .builder__step-dot { border-color: var(--verdigris-500); color: var(--verdigris-400); background: rgba(82,112,95,0.12); }
+.builder__step-label {
+  font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--parchment-300); text-align: center;
+}
+.builder__stepper li.is-active .builder__step-label { color: var(--parchment-100); }
+
+.builder__panel { padding: 28px 26px; animation: fade-in-up var(--duration-slow) var(--ease-standard) both; }
+
+.builder__grid { display: flex; flex-direction: column; gap: 18px; }
+.builder__row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 560px) { .builder__row { grid-template-columns: 1fr; } }
+
+.builder__field label {
+  display: block; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--parchment-300); margin-bottom: 6px;
+}
+.builder__hint { margin: 6px 0 0; font-size: 12px; color: var(--parchment-500); line-height: 1.5; }
+
+.builder__swatches { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.builder__swatch {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--sw);
+  border: 2px solid transparent; cursor: pointer; padding: 0;
+  transition: transform var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+.builder__swatch:hover { transform: scale(1.1); }
+.builder__swatch.is-selected { border-color: var(--parchment-100); }
+.builder__color-input {
+  width: 26px; height: 26px; padding: 0; border: 1px solid var(--line-800); border-radius: 50%;
+  background: none; cursor: pointer; overflow: hidden;
+}
+
+.builder__options { display: flex; flex-direction: column; gap: 8px; }
+.builder__option {
+  text-align: left; padding: 12px 14px; border-radius: var(--radius-md);
+  border: 1px solid var(--line-800); background: var(--panel-900); color: inherit; cursor: pointer;
+  display: flex; flex-direction: column; gap: 3px;
+  transition: border-color var(--duration-fast) ease, background var(--duration-fast) ease;
+}
+.builder__option:hover { border-color: var(--line-700); }
+.builder__option.is-selected { border-color: var(--brass-400); background: rgba(194,164,100,0.06); }
+.builder__option strong { font-family: var(--font-display); font-size: 13.5px; font-weight: 400; }
+.builder__option span { font-size: 12px; color: var(--parchment-300); }
+
+.builder__invite-row { display: grid; grid-template-columns: 1fr 160px 40px; gap: 10px; align-items: center; }
+@media (max-width: 560px) { .builder__invite-row { grid-template-columns: 1fr; } }
+
+.builder__nav { display: flex; justify-content: space-between; margin-top: 26px; padding-top: 20px; border-top: 1px dashed var(--line-800); }
+
+.builder__review { display: flex; flex-direction: column; gap: 18px; }
+.builder__review-block { padding-bottom: 16px; border-bottom: 1px dashed var(--line-800); }
+.builder__review-block:last-child { border-bottom: none; padding-bottom: 0; }
+.builder__review-block h4 { margin: 0 0 8px; }
+.builder__review-block p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.6; }
+.builder__muted { color: var(--parchment-300); font-size: 12.5px; }
+.builder__review-block--note { opacity: 0.85; }
+.builder__chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.builder__invite-list { margin: 0; padding-left: 18px; font-size: 13px; }

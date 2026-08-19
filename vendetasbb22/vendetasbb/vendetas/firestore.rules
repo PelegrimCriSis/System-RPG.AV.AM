@@ -1,0 +1,24 @@
+// =========================================================================
+// Regras de segurança do Firestore.
+//
+// A plataforma só acessa o Firestore pelo backend, usando o Firebase
+// Admin SDK com uma service account — e o Admin SDK IGNORA estas regras
+// por padrão (elas só valem para acesso via SDK de cliente: apps web,
+// mobile, etc.). Como o frontend nunca fala diretamente com o Firestore
+// (sempre passa pela API Express, que já faz toda a checagem de
+// permissão em `permissions/service.js`), a postura correta aqui é
+// bloquear TUDO. Isso é "defesa em profundidade": se algum dia alguém
+// adicionar o SDK de cliente por engano, essas regras impedem que
+// qualquer usuário leia ou escreva o banco diretamente pelo navegador.
+//
+// Para aplicar: Firebase Console > Firestore Database > Regras > cole
+// este conteúdo > Publicar. (Ou via CLI: `firebase deploy --only firestore:rules`.)
+// =========================================================================
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

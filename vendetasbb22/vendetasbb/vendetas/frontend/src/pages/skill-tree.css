@@ -1,0 +1,121 @@
+.tree-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.tree-toolbar__actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tree-toolbar__char-select { max-width: 200px; }
+
+.tree-viewport {
+  position: relative;
+  height: calc(100vh - 260px);
+  min-height: 420px;
+  border: 1px solid var(--line-800);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(233,223,199,0.06) 1px, transparent 0) 0 0/26px 26px,
+    radial-gradient(ellipse at 50% 0%, rgba(194,164,100,0.04), transparent 60%),
+    var(--panel-900);
+  touch-action: none;
+  cursor: grab;
+}
+.tree-viewport:active { cursor: grabbing; }
+
+.tree-canvas-bg { position: absolute; inset: 0; }
+
+.tree-world {
+  position: absolute;
+  top: 0; left: 0;
+  transform-origin: 0 0;
+}
+
+.tree-edges {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+}
+.edge-thread {
+  fill: none;
+  stroke: var(--blood-500);
+  stroke-width: 1.6;
+  opacity: 0.55;
+}
+
+.tree-node {
+  position: absolute;
+  background: var(--ink-950);
+  border: 1px solid var(--brass-500);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px 11px;
+  cursor: grab;
+  user-select: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease, opacity var(--duration-base) ease, filter var(--duration-base) ease;
+}
+.tree-node:active { cursor: grabbing; }
+.tree-node:hover { border-color: var(--brass-400); z-index: 5; }
+.tree-node.is-selected { border-color: var(--brass-400); box-shadow: 0 0 0 2px rgba(194,164,100,0.35); }
+.tree-node.is-connect-source { border-color: var(--verdigris-500); box-shadow: 0 0 0 2px rgba(82,112,95,0.4); }
+.tree-node.is-protected { border-color: var(--blood-500); background: #150f0f; }
+.tree-node__lock { position: absolute; top: -9px; right: -8px; font-size: 12px; }
+.tree-node__unlocked {
+  position: absolute; top: -9px; left: -8px; font-size: 10px;
+  width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--verdigris-500); color: var(--ink-950); font-weight: 700;
+}
+.tree-node__title { font-family: var(--font-display); font-size: 13px; line-height: 1.3; }
+.tree-node__type { margin-top: 4px; opacity: 0.6; font-size: 9.5px; }
+
+/* Estado de progressão — só aparece quando um personagem foi selecionado
+   na barra de ferramentas. Sem personagem selecionado, todos os nós
+   ficam no visual "neutro" normal (nada disso é aplicado). */
+.tree-node.is-unlocked { box-shadow: 0 0 0 1px rgba(108,137,115,0.5), 0 6px 18px rgba(0,0,0,0.4), var(--shadow-glow-brass); }
+.tree-node.is-locked-progress { opacity: 0.5; filter: grayscale(0.5); }
+.tree-node.is-locked-progress:hover { opacity: 0.85; filter: grayscale(0.2); }
+
+/* Tooltip de hover — descrição, nível, custo, pré-requisitos, efeitos */
+.tree-node__tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translate(-50%, 4px);
+  width: 220px;
+  background: var(--panel-800);
+  border: 1px solid var(--line-700);
+  border-radius: var(--radius-md);
+  padding: 12px 13px;
+  box-shadow: var(--shadow-elevated);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) ease, transform var(--duration-fast) ease;
+  z-index: 10;
+  cursor: default;
+}
+.tree-node:hover .tree-node__tooltip { opacity: 1; transform: translate(-50%, 0); }
+.tree-node__tooltip p { margin: 0 0 6px; font-size: 12px; line-height: 1.5; color: var(--parchment-100); }
+.tree-node__tooltip-meta { display: flex; gap: 10px; font-family: var(--font-mono); font-size: 10px; color: var(--brass-400); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.tree-node__tooltip-label { font-size: 11px; color: var(--parchment-300); }
+.tree-node__tooltip-label span { color: var(--parchment-100); }
+
+.node-panel {
+  position: fixed;
+  top: 84px;
+  right: 20px;
+  width: 300px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  padding: 18px;
+  z-index: 30;
+}
+.node-panel__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.node-panel__meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+
+@media (max-width: 860px) {
+  .node-panel { position: fixed; left: 12px; right: 12px; bottom: 12px; top: auto; width: auto; max-height: 60vh; }
+  .tree-viewport { height: calc(100vh - 300px); }
+  .tree-node__tooltip { display: none; } /* sem hover confiável em touch — evita tooltip presa */
+}

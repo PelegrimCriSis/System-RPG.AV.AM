@@ -1,0 +1,326 @@
+/* =========================================================================
+   vendetasbb — Sistema de tokens visuais (Design System)
+   Direção: arquivo de investigação paranormal / dossiê secreto antigo.
+   Não é medieval-fantasia, é uma "central de operações" real do universo
+   do RPG — papel envelhecido, tinta, carimbos, linha vermelha de mural
+   de investigação. Toda extensão feita aqui é ADITIVA: nenhuma variável
+   ou classe usada pelas páginas existentes (Login, Dashboard, Characters,
+   CampaignDetail, SkillTreeEditor, AIBuilder) foi removida ou renomeada.
+   ========================================================================= */
+:root {
+  /* Cor — base */
+  --ink-950: #0b0a08;      /* fundo geral, quase preto quente */
+  --ink-900: #0f0d0a;      /* fundo alternativo, levemente mais claro */
+  --panel-900: #161310;    /* painéis, cards, dossiês */
+  --panel-800: #1f1b16;    /* painel elevado / hover */
+  --panel-700: #292219;    /* painel ainda mais elevado (modais, popovers) */
+  --line-800: #322c22;     /* bordas, divisórias */
+  --line-700: #453b2b;     /* bordas em elementos elevados / hover */
+  --parchment-100: #e9dfc7;/* texto principal, papel velho */
+  --parchment-300: #b8ac8e;/* texto secundário */
+  --parchment-500: #7d735c;/* texto terciário / desabilitado */
+  --brass-400: #c2a464;    /* destaque principal — carimbo/latão */
+  --brass-500: #a3853f;
+  --brass-300: #d9bf8c;    /* brass claro — glow, hover forte */
+  --blood-600: #7c3232;    /* protegido / perigo / linha vermelha do mural */
+  --blood-500: #973d3d;
+  --blood-400: #b85454;
+  --verdigris-500: #52705f;/* sucesso / ação disponível — pátina de bronze */
+  --verdigris-400: #6c8973;
+  --azure-500: #3d5a73;    /* informação / links secundários — tinta azul de carimbo */
+  --azure-400: #567891;
+
+  /* Cor — semântica (usar estes em componentes novos) */
+  --color-accent: var(--brass-400);
+  --color-accent-strong: var(--brass-300);
+  --color-danger: var(--blood-500);
+  --color-success: var(--verdigris-500);
+  --color-info: var(--azure-500);
+  --color-bg: var(--ink-950);
+  --color-surface: var(--panel-900);
+  --color-surface-raised: var(--panel-800);
+  --color-border: var(--line-800);
+  --color-text: var(--parchment-100);
+  --color-text-muted: var(--parchment-300);
+  --color-text-faint: var(--parchment-500);
+
+  /* Tipografia */
+  --font-display: 'Special Elite', 'Courier New', monospace; /* título, máquina de escrever */
+  --font-body: 'Spectral', Georgia, serif;                    /* corpo de texto */
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;     /* metadados, rótulos, carimbos */
+
+  /* Escala tipográfica */
+  --text-xs: 11px;
+  --text-sm: 12.5px;
+  --text-base: 15px;
+  --text-md: 17px;
+  --text-lg: 21px;
+  --text-xl: 28px;
+  --text-2xl: 38px;
+
+  /* Espaçamento (escala 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Espaço e forma */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+  --shadow-card: 0 8px 28px rgba(0,0,0,0.45);
+  --shadow-elevated: 0 20px 60px rgba(0,0,0,0.55);
+  --shadow-glow-brass: 0 0 0 1px rgba(194,164,100,0.25), 0 8px 30px rgba(194,164,100,0.08);
+  --grain-opacity: 0.05;
+
+  /* Movimento */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 420ms;
+}
+
+/* Usuários com preferência de movimento reduzido: todas as animações e
+   transições do produto passam a ser praticamente instantâneas. Isto se
+   aplica globalmente, então componentes novos não precisam reimplementar. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--ink-950);
+  color: var(--parchment-100);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+button { font-family: inherit; }
+:focus-visible {
+  outline: 2px solid var(--brass-400);
+  outline-offset: 2px;
+}
+
+/* Textura de papel/ruído sutil aplicada sobre fundos escuros */
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.stamp {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 11px;
+  color: var(--brass-400);
+}
+
+.btn {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brass-500);
+  background: transparent;
+  color: var(--brass-400);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.btn:hover { background: var(--brass-400); color: var(--ink-950); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn:disabled:hover { background: transparent; color: var(--brass-400); }
+
+.btn-solid {
+  background: var(--brass-400);
+  color: var(--ink-950);
+}
+.btn-solid:hover { background: var(--brass-500); color: var(--ink-950); }
+
+.btn-danger { border-color: var(--blood-500); color: var(--blood-500); }
+.btn-danger:hover { background: var(--blood-600); color: var(--parchment-100); }
+
+.btn-ghost { border-color: transparent; color: var(--parchment-300); }
+.btn-ghost:hover { background: var(--panel-800); color: var(--parchment-100); }
+
+input, textarea, select {
+  font-family: var(--font-body);
+  background: var(--ink-950);
+  border: 1px solid var(--line-800);
+  color: var(--parchment-100);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  font-size: 15px;
+  width: 100%;
+}
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--brass-400);
+  outline-offset: 1px;
+}
+label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--parchment-300);
+  margin-bottom: 6px;
+}
+
+.card {
+  background: var(--panel-900);
+  border: 1px solid var(--line-800);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.error-banner {
+  background: rgba(124,50,50,0.18);
+  border: 1px solid var(--blood-600);
+  color: #e8b8b8;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-family: var(--font-mono);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--ink-950); }
+::-webkit-scrollbar-thumb { background: var(--line-800); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--line-700); }
+
+/* =========================================================================
+   Componentes adicionais do Design System — usados pelo redesign (Fase 1+).
+   Aditivos: não alteram .btn, .card, .stamp, input/textarea/select já
+   usados por Login, Dashboard, CampaignDetail, Characters, SkillTreeEditor,
+   AIBuilder e Modal.
+   ========================================================================= */
+
+.card-interactive {
+  transition: transform var(--duration-base) var(--ease-standard),
+              border-color var(--duration-base) var(--ease-standard),
+              box-shadow var(--duration-base) var(--ease-standard);
+}
+.card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-700);
+  box-shadow: var(--shadow-elevated);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 4px 9px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--line-800);
+  color: var(--parchment-300);
+  background: rgba(0,0,0,0.2);
+}
+.badge-accent { border-color: var(--brass-500); color: var(--brass-400); }
+.badge-success { border-color: var(--verdigris-500); color: var(--verdigris-400); }
+.badge-danger { border-color: var(--blood-500); color: var(--blood-400); }
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(155deg, var(--panel-800), var(--panel-900));
+  border: 1px solid var(--line-700);
+  color: var(--brass-400);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  flex: none;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--panel-800);
+  border-radius: var(--radius-sm);
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(233,223,199,0.06), transparent);
+  animation: skeleton-sweep 1.6s ease-in-out infinite;
+}
+@keyframes skeleton-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.fade-in {
+  animation: fade-in-up var(--duration-slow) var(--ease-standard) both;
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tile-locked {
+  position: relative;
+  overflow: hidden;
+}
+.tile-locked::after {
+  content: 'Em breve';
+  position: absolute;
+  top: 10px;
+  right: -30px;
+  transform: rotate(35deg);
+  background: var(--line-800);
+  color: var(--parchment-300);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 34px;
+}
+
+.divider-dashed {
+  border: none;
+  border-top: 1px dashed var(--line-800);
+  margin: 0;
+}
+
+.empty-state--rich {
+  border: 1px dashed var(--line-800); border-radius: var(--radius-lg);
+  padding: 44px 28px; text-align: center; display: flex; flex-direction: column;
+  align-items: center; gap: 10px; background: radial-gradient(ellipse at 50% 0%, rgba(194,164,100,0.05), transparent 60%);
+}
+.empty-state__mark { opacity: 0.7; }
+.empty-state--rich h3 { margin: 4px 0 2px; font-family: var(--font-display); font-size: 18px; font-weight: 400; color: var(--parchment-100); }
+.empty-state--rich p { margin: 0 0 10px; max-width: 420px; font-size: 13.5px; color: var(--parchment-300); line-height: 1.6; }
